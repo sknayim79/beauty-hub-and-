@@ -1,7 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#d63384">
+  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beauty Hub - Online Shopping</title>
@@ -104,6 +106,14 @@ document.getElementById('products').innerHTML=list.length?list.map(p=>`
 </div>`).join(''):'<div class="empty">No products found.</div>';
 }
 render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
 </script>
 </body>
 </html>
