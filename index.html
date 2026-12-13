@@ -1,353 +1,432 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#d63384">
-<link rel="manifest" href="./manifest.json">
-<title>Beauty Hub - Beauty & Skincare Deals</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d63384">
+  <meta name="description" content="Discover skincare, makeup, haircare and personal care products at BEAUTY HUB. Explore beauty deals and shop through Amazon affiliate links.">
+  <link rel="manifest" href="./manifest.json">
+  <title>BEAUTY HUB | Beauty & Skincare Deals</title>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- font-family:Arial,sans-serif;
- background:#fff8fb;
- color:#29212a;
-}
-header{
- background:#fff;
- padding:17px 16px;
- position:sticky;
- top:0;
- z-index:10;
- box-shadow:0 3px 15px #0000000b;
-}
-.logo{font-size:30px;font-weight:900;color:#d63384}
-.logo span{color:#29212a}
-.tagline{font-size:13px;color:#888;margin-top:5px}
-.search-wrap{position:relative;margin-top:16px}
-.search{
- width:100%;padding:15px 18px;
- border:1px solid #eee;border-radius:30px;
- font-size:16px;outline:none;
- background:#fff8fb;
-}
-.search:focus{border-color:#d63384}
-.hero{
- margin:17px 14px;
- padding:30px 22px;
- border-radius:20px;
- background:linear-gradient(120deg,#f5b7d0,#fde8f0,#f8d5e5);
-}
-.hero small{color:#a51e60;font-weight:bold;letter-spacing:1px}
-.hero h1{font-size:30px;margin:12px 0}
-.hero p{font-size:14px;line-height:1.6;color:#594451}
-.hero button{
- margin-top:18px;background:#c72c78;
- color:white;border:0;padding:13px 23px;
- border-radius:30px;font-weight:bold;font-size:14px;
- cursor:pointer;
-}
-.section-title{
- font-size:21px;margin:25px 16px 15px;
-}
-.categories{
- display:flex;gap:10px;overflow-x:auto;
- padding:0 15px 12px;
- scrollbar-width:none;
-}
-.categories::-webkit-scrollbar{display:none}
-.categories button{
- white-space:nowrap;border:1px solid #f0c2d6;
- background:white;padding:11px 17px;
- border-radius:25px;color:#71334f;
- cursor:pointer;font-size:13px;
-}
-.categories button.active{
- background:#d63384;color:white;border-color:#d63384;
-}
-.shop-heading{
- display:flex;justify-content:space-between;
- align-items:center;margin:25px 15px 15px;
-}
-.shop-heading h2{font-size:20px}
-.count{font-size:12px;color:#999}
-.products{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;padding:0 13px;
-}
-.card{
- background:#fff;border-radius:17px;
- overflow:hidden;
- box-shadow:0 4px 18px #a83b6810;
- padding-bottom:13px;
- position:relative;
-}
-.image-box{
- height:165px;background:#f8e8ef;
- position:relative;overflow:hidden;
- display:flex;align-items:center;justify-content:center;
-}
-.card img{
- width:100%;height:100%;
- object-fit:cover;display:block;
-}
-.image-box.no-image:after{
- content:"BEAUTY HUB ✨";
- color:#d63384;font-weight:bold;
- font-size:17px;
-}
-.offer{
- position:absolute;top:9px;left:8px;
- background:#d63384;color:#fff;
- padding:6px 9px;border-radius:15px;
- font-size:10px;font-weight:bold;
-}
-.card h3{
- font-size:14px;padding:12px 10px 5px;
- line-height:1.4;min-height:50px;
-}
-.card p{font-size:12px;color:#888;padding:0 10px}
-.price{
- font-size:19px;color:#d63384;
- font-weight:bold;padding:11px 10px;
-}
-.buy{
- display:block;text-align:center;
- background:linear-gradient(100deg,#d63384,#e64c9a);
- color:white;text-decoration:none;
- padding:12px 5px;margin:0 9px;
- border-radius:9px;font-size:13px;
- font-weight:bold;
-}
-.buy:active{transform:scale(.97)}
-.empty{
- text-align:center;padding:40px 15px;
- grid-column:1/-1;color:#888;
-}
-.trust{
- margin:28px 14px;padding:22px 15px;
- background:white;border-radius:16px;
- text-align:center;
-}
-.trust h3{color:#d63384;margin-bottom:10px}
-.trust p{font-size:13px;color:#777;line-height:1.8}
-footer{
- text-align:center;padding:32px 16px;
- margin-top:30px;background:#f9e1ec;
- color:#66515e;font-size:13px;line-height:2;
-}
-footer h2{color:#29212a;margin-bottom:12px}
-footer a{color:#a51e60}
-@media(min-width:700px){
- .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0 25px}
- .image-box{height:220px}
- header{padding-left:5%;padding-right:5%}
- .hero{margin:25px 5%;padding:50px}
- .section-title,.shop-heading{margin-left:5%;margin-right:5%}
- .categories{padding-left:5%}
-}
-</style>
- 
-:root {
-  color-scheme: light;
-  scroll-padding-top: 150px;
-}
+  <style>
+    :root {
+      color-scheme: light;
+      --pink: #d63384;
+      --pink-dark: #b9226c;
+      --dark: #29212a;
+      --muted: #777;
+      --background: #fff8fb;
+    }
 
-html, body {
-  background: #fff8fb !important;
-  color: #29212a !important;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 145px; }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background) !important;
+      color: var(--dark) !important;
+    }
 
-header {
-  background: #ffffff !important;
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 17px 16px;
+      background: #fff !important;
+      box-shadow: 0 3px 15px #00000010;
+    }
+    .logo { font-size: 30px; font-weight: 900; color: var(--pink); }
+    .logo span { color: var(--dark); }
+    .tagline { margin-top: 5px; color: #888; font-size: 14px; }
+    .search {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px 18px;
+      border: 1px solid #eee;
+      border-radius: 30px;
+      outline: none;
+      background: #fff8fb;
+      color: var(--dark);
+      font-size: 16px;
+    }
+    .search:focus { border-color: var(--pink); }
 
-.card {
-  background: #ffffff !important;
-  color: #29212a !important;
-}
+    .hero {
+      margin: 17px 14px;
+      padding: 30px 22px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #f5b7d0, #fde8f0, #f8d5e5);
+    }
+    .hero small { color: #a51e60; font-weight: bold; letter-spacing: 1px; }
+    .hero h1 { margin: 12px 0; font-size: 30px; }
+    .hero p { color: #594451; font-size: 14px; line-height: 1.7; }
+    .main-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 23px;
+      border: 0;
+      border-radius: 30px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
 
-#shop {
-  scroll-margin-top: 150px;
-}
- 
+    .section-title { margin: 25px 16px 15px; font-size: 21px; }
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 15px 12px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .categories button {
+      flex: 0 0 auto;
+      padding: 11px 17px;
+      border: 1px solid #f0c2d6;
+      border-radius: 25px;
+      background: #fff;
+      color: #71334f;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .categories button.active {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .shop-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 15px 15px;
+      scroll-margin-top: 150px;
+    }
+    .shop-heading h2 { font-size: 20px; }
+    .count { color: #999; font-size: 12px; white-space: nowrap; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      padding: 0 13px;
+    }
+    .card {
+      overflow: hidden;
+      padding-bottom: 13px;
+      border-radius: 17px;
+      background: #fff !important;
+      color: var(--dark) !important;
+      box-shadow: 0 4px 18px #a83b6815;
+    }
+    .image-box {
+      position: relative;
+      display: flex;
+      height: 165px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f8e8ef;
+    }
+    .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .image-fallback {
+      display: none;
+      color: var(--pink);
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .offer {
+      position: absolute;
+      top: 9px;
+      left: 8px;
+      z-index: 2;
+      padding: 6px 9px;
+      border-radius: 15px;
+      background: var(--pink-dark);
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .card h3 {
+      min-height: 48px;
+      padding: 12px 10px 5px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .card .category-label { padding: 0 10px; color: var(--muted); font-size: 12px; }
+    .price { padding: 11px 10px; color: var(--pink); font-size: 19px; font-weight: bold; }
+    .buy {
+      display: block;
+      margin: 0 9px;
+      padding: 12px 5px;
+      border-radius: 9px;
+      background: linear-gradient(100deg, #d63384, #e64c9a);
+      color: #fff !important;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .buy:active { transform: scale(.97); }
+    .empty { grid-column: 1 / -1; padding: 40px 15px; color: #888; text-align: center; }
+
+    .trust {
+      margin: 28px 14px;
+      padding: 22px 15px;
+      border-radius: 16px;
+      background: #fff;
+      text-align: center;
+    }
+    .trust h3 { margin-bottom: 10px; color: var(--pink); }
+    .trust p { color: #777; font-size: 13px; line-height: 1.8; }
+
+    footer {
+      margin-top: 30px;
+      padding: 32px 16px;
+      background: #f9e1ec;
+      color: #66515e;
+      text-align: center;
+      font-size: 13px;
+      line-height: 2;
+    }
+    footer h2 { margin-bottom: 12px; color: var(--dark); }
+    footer a { color: #a51e60; }
+
+    @media (min-width: 700px) {
+      header { padding-right: 5%; padding-left: 5%; }
+      .hero { margin: 25px 5%; padding: 50px; }
+      .section-title, .shop-heading { margin-right: 5%; margin-left: 5%; }
+      .categories { padding-left: 5%; }
+      .products {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        padding: 0 5%;
+      }
+      .image-box { height: 220px; }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <div class="logo">BEAUTY <span>HUB</span></div>
+    <div class="tagline">Your Beauty, Your Style ✨</div>
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search beauty products..."
+      aria-label="Search beauty products"
+    >
+  </header>
 
-<header>
- <div class="logo">BEAUTY <span>HUB</span></div>
- <div class="tagline">Your Beauty, Your Style ✨</div>
- <div class="search-wrap">
-  <input class="search" id="search"
-   type="search"
-   placeholder="Search beauty products..."
-   oninput="render()">
- </div>
-</header>
+  <main>
+    <section class="hero">
+      <small>WELCOME TO BEAUTY HUB</small>
+      <h1>Glow Every Day ✨</h1>
+      <p>Discover beauty, skincare, makeup and personal care products. Explore deals and find your favourites!</p>
+      <a class="main-btn" href="#shop">SHOP NOW →</a>
+    </section>
 
-<section class="hero">
- <small>WELCOME TO BEAUTY HUB</small>
- <h1>Glow Every Day ✨</h1>
- <p>Discover amazing beauty, skincare, makeup and personal care deals at great prices!</p>
- <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
-  SHOP NOW →
- </button>
-</section>
+    <h2 class="section-title">Shop By Category 💖</h2>
+    <nav class="categories" id="categories" aria-label="Product categories">
+      <button class="active" type="button" data-category="All">All Products</button>
+      <button type="button" data-category="Skincare">Skincare</button>
+      <button type="button" data-category="Makeup">Makeup</button>
+      <button type="button" data-category="Haircare">Haircare</button>
+      <button type="button" data-category="Personal Care">Personal Care</button>
+    </nav>
 
-<h2 class="section-title">Shop By Category 💖</h2>
+    <section aria-labelledby="shop-title">
+      <div class="shop-heading" id="shop">
+        <h2 id="shop-title">Featured Products ✨</h2>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
 
-<div class="categories" id="categories">
- <button class="active" onclick="filter('All',this)">All Products</button>
- <button onclick="filter('Skincare',this)">Skincare</button>
- <button onclick="filter('Makeup',this)">Makeup</button>
- <button onclick="filter('Haircare',this)">Haircare</button>
- <button onclick="filter('Personal Care',this)">Personal Care</button>
-</div>
+    <section class="trust">
+      <h3>Why Choose BEAUTY HUB? 💗</h3>
+      <p>✨ Discover beauty and skincare products</p>
+      <p>🛍️ Explore online offers and deals</p>
+      <p>💖 Easy product search and browsing</p>
+      <p>🌸 Beauty, makeup and personal care</p>
+    </section>
+  </main>
 
-<div class="shop-heading" id="shop">
- <h2>Featured Products ✨</h2>
- <span class="count" id="count"></span>
-</div>
+  <footer>
+    <h2>BEAUTY HUB</h2>
+    <p>Your Beauty, Your Style ✨</p>
+    <p>Discover beauty products and online offers.</p>
+    <p>We may earn from qualifying purchases through Amazon affiliate links.</p>
+    <p>As an Amazon Associate I earn from qualifying purchases.</p>
+    <p>Prices and availability may change. Check Amazon for current details.</p>
+    <p>© 2026 Beauty Hub. All rights reserved.</p>
+  </footer>
 
-<div class="products" id="products"></div>
+  <script>
+    // Demo product names and prices. Replace with verified product details.
+    const products = [
+      {
+        name: "Hydrating Face Wash",
+        cat: "Skincare",
+        price: "₹199",
+        off: "SPECIAL DEAL",
+        img: "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600",
+        key: "hydrating face wash"
+      },
+      {
+        name: "Vitamin C Serum",
+        cat: "Skincare",
+        price: "₹299",
+        off: "GREAT DEAL",
+        img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
+        key: "vitamin c serum"
+      },
+      {
+        name: "Premium Foundation",
+        cat: "Makeup",
+        price: "₹249",
+        off: "BEST OFFER",
+        img: "https://images.unsplash.com/photo-1631214540242-9c0c4c1f7f9a?w=600",
+        key: "makeup foundation"
+      },
+      {
+        name: "Beauty Lipstick",
+        cat: "Makeup",
+        price: "₹149",
+        off: "HOT DEAL",
+        img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600",
+        key: "beauty lipstick"
+      },
+      {
+        name: "Hair Repair Shampoo",
+        cat: "Haircare",
+        price: "₹199",
+        off: "SPECIAL DEAL",
+        img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
+        key: "hair repair shampoo"
+      },
+      {
+        name: "Sunscreen SPF 50",
+        cat: "Skincare",
+        price: "₹299",
+        off: "LIMITED OFFER",
+        img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600",
+        key: "spf 50 sunscreen"
+      },
+      {
+        name: "Body Lotion",
+        cat: "Personal Care",
+        price: "₹249",
+        off: "BEST DEAL",
+        img: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600",
+        key: "body lotion"
+      },
+      {
+        name: "Face Cream",
+        cat: "Skincare",
+        price: "₹199",
+        off: "SPECIAL DEAL",
+        img: "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=600",
+        key: "face cream"
+      }
+    ];
 
-<section class="trust">
- <h3>Why Beauty Hub? 💗</h3>
- <p>✨ Discover beauty and skincare products</p>
- <p>🛍️ Explore amazing online deals</p>
- <p>💖 Shop conveniently through Amazon</p>
-</section>
+    const affiliateID = "skbasiruddin-21";
+    let selectedCategory = "All";
 
-<footer>
- <h2>BEAUTY HUB</h2>
- <p>Your Beauty, Your Style ✨</p>
- <p>Discover the best beauty products and amazing offers.</p>
- <p>Shop through Amazon affiliate links.</p>
- <p>As an Amazon Associate I earn from qualifying purchases.</p>
- <p>© 2026 Beauty Hub. All rights reserved.</p>
-</footer>
+    const productContainer = document.getElementById("products");
+    const searchInput = document.getElementById("search");
+    const countElement = document.getElementById("count");
 
-<script>
-const products=[
- {
- name:"Hydrating Face Wash",
- cat:"Skincare",price:"₹199",
- off:"SPECIAL DEAL",
- img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600",
- key:"hydrating face wash"
- },
- {
- name:"Vitamin C Serum",
- cat:"Skincare",price:"₹299",
- off:"GREAT DEAL",
- img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
- key:"vitamin c serum"
- },
- {
- name:"Premium Foundation",
- cat:"Makeup",price:"₹249",
- off:"BEST OFFER",
- img:"https://images.unsplash.com/photo-1631214540242-9c0c4c1f7f9a?w=600",
- key:"makeup foundation"
- },
- {
- name:"Beauty Lipstick",
- cat:"Makeup",price:"₹149",
- off:"HOT DEAL",
- img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600",
- key:"beauty lipstick"
- },
- {
- name:"Hair Repair Shampoo",
- cat:"Haircare",price:"₹199",
- off:"SPECIAL DEAL",
- img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
- key:"hair repair shampoo"
- },
- {
- name:"Sunscreen SPF 50",
- cat:"Skincare",price:"₹299",
- off:"LIMITED OFFER",
- img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600",
- key:"spf 50 sunscreen"
- },
- {
- name:"Body Lotion",
- cat:"Personal Care",price:"₹249",
- off:"BEST DEAL",
- img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600",
- key:"body lotion"
- },
- {
- name:"Face Cream",
- cat:"Skincare",price:"₹199",
- off:"SPECIAL DEAL",
- img:"https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=600",
- key:"face cream"
- }
-];
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
 
-let selected="All";
+      const filtered = products.filter(product => {
+        const categoryMatch =
+          selectedCategory === "All" ||
+          product.cat === selectedCategory;
 
-function filter(cat,btn){
- selected=cat;
- document.querySelectorAll(".categories button")
- .forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- render();
-}
+        const searchMatch =
+          (product.name + " " + product.cat + " " +
+           product.key + " " + product.off)
+          .toLowerCase()
+          .includes(query);
 
-function render(){
- const q=document.getElementById("search").value.toLowerCase().trim();
+        return categoryMatch && searchMatch;
+      });
 
- const list=products.filter(p=>{
-  const matchesCategory=selected==="All"||p.cat===selected;
-  const matchesSearch=(p.name+" "+p.cat+" "+p.key+" "+p.off)
-   .toLowerCase().includes(q);
-  return matchesCategory&&matchesSearch;
- });
+      countElement.textContent = filtered.length + " products";
 
- document.getElementById("count").textContent=
- list.length+" products";
+      if (filtered.length === 0) {
+        productContainer.innerHTML =
+          '<div class="empty">No products found. Try another search! 💗</div>';
+        return;
+      }
 
- document.getElementById("products").innerHTML=list.length?
- list.map(p=>`
- <div class="card">
-  <div class="image-box">
-   <span class="offer">${p.off}</span>
-   <img src="${p.img}"
-    alt="${p.name}"
-    loading="lazy"
-    onerror="this.style.display='none';this.parentElement.classList.add('no-image')">
-  </div>
-  <h3>${p.name}</h3>
-  <p>${p.cat}</p>
-  <div class="price">${p.price}</div>
-  <a class="buy"
-   target="_blank"
-   rel="nofollow sponsored noopener"
-   href="https://www.amazon.in/s?k=${encodeURIComponent(p.key)}&tag=skbasiruddin-21">
-   BUY NOW →
-  </a>
- </div>
- `).join("")
- :'<div class="empty">No products found. Try another search! 💗</div>';
-}
+      productContainer.innerHTML = filtered.map((product, index) => {
+        const amazonLink =
+          "https://www.amazon.in/s?k=" +
+          encodeURIComponent(product.key) +
+          "&tag=" + encodeURIComponent(affiliateID);
 
-render();
+        return `
+          <article class="card">
+            <div class="image-box">
+              <span class="offer">${product.off}</span>
+              <img
+                src="${product.img}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+              >
+              <span class="image-fallback">BEAUTY HUB ✨</span>
+            </div>
+            <h3>${product.name}</h3>
+            <p class="category-label">${product.cat}</p>
+            <div class="price">${product.price}</div>
+            <a
+              class="buy"
+              href="${amazonLink}"
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              aria-label="Find ${product.name} on Amazon"
+            >BUY NOW →</a>
+          </article>
+        `;
+      }).join("");
+    }
 
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js")
-  .catch(err=>console.log("Service worker error:",err));
- });
-}
-</script>
+    document.querySelectorAll("#categories button").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
 
+        document.querySelectorAll("#categories button").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+
+    render();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.log("Service worker registration failed:", error);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
