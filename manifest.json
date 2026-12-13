@@ -1,0 +1,11 @@
+{
+  "name": "Beauty Hub",
+  "short_name": "Beauty Hub",
+  "description": "Premium Beauty and Skincare Shopping",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8fa",
+  "theme_color": "#d63384"
+}
