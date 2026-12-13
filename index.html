@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#d63384">
-  <meta name="description" content="Discover skincare, makeup, haircare and personal care products at BEAUTY HUB. Explore beauty deals and shop through Amazon affiliate links.">
-  <link rel="manifest" href="./manifest.json">
+  <meta name="description" content="Discover skincare, makeup, haircare and personal care products at BEAUTY HUB.">
   <title>BEAUTY HUB | Beauty & Skincare Deals</title>
 
   <style>
@@ -22,8 +21,8 @@
     html { scroll-behavior: smooth; scroll-padding-top: 145px; }
     body {
       font-family: Arial, sans-serif;
-      background: var(--background) !important;
-      color: var(--dark) !important;
+      background: var(--background);
+      color: var(--dark);
     }
 
     header {
@@ -31,7 +30,7 @@
       top: 0;
       z-index: 100;
       padding: 17px 16px;
-      background: #fff !important;
+      background: #fff;
       box-shadow: 0 3px 15px #00000010;
     }
     .logo { font-size: 30px; font-weight: 900; color: var(--pink); }
@@ -72,6 +71,7 @@
       text-decoration: none;
       cursor: pointer;
     }
+    .main-btn:hover { background: var(--pink-dark); }
 
     .section-title { margin: 25px 16px 15px; font-size: 21px; }
     .categories {
@@ -119,8 +119,8 @@
       overflow: hidden;
       padding-bottom: 13px;
       border-radius: 17px;
-      background: #fff !important;
-      color: var(--dark) !important;
+      background: #fff;
+      color: var(--dark);
       box-shadow: 0 4px 18px #a83b6815;
     }
     .image-box {
@@ -166,7 +166,7 @@
       padding: 12px 5px;
       border-radius: 9px;
       background: linear-gradient(100deg, #d63384, #e64c9a);
-      color: #fff !important;
+      color: #fff;
       text-align: center;
       text-decoration: none;
       font-size: 13px;
@@ -195,7 +195,6 @@
       line-height: 2;
     }
     footer h2 { margin-bottom: 12px; color: var(--dark); }
-    footer a { color: #a51e60; }
 
     @media (min-width: 700px) {
       header { padding-right: 5%; padding-left: 5%; }
@@ -208,15 +207,9 @@
         padding: 0 5%;
       }
       .image-box { height: 220px; }
-    }/* আপনার আগের CSS */
-
-:root {
-  color-scheme: light;
-}
-</style>
+    }
+  </style>
 </head>
-  <body>
-<header>
 
 <body>
   <header>
@@ -276,7 +269,7 @@
   </footer>
 
   <script>
-    // Demo product names and prices. Replace with verified product details.
+    // Demo product names and prices. Verify details before publishing.
     const products = [
       {
         name: "Hydrating Face Wash",
@@ -344,6 +337,7 @@
       }
     ];
 
+    // Existing Amazon affiliate tracking ID
     const affiliateID = "skbasiruddin-21";
     let selectedCategory = "All";
 
@@ -376,7 +370,7 @@
         return;
       }
 
-      productContainer.innerHTML = filtered.map((product, index) => {
+      productContainer.innerHTML = filtered.map(product => {
         const amazonLink =
           "https://www.amazon.in/s?k=" +
           encodeURIComponent(product.key) +
@@ -423,9 +417,9 @@
     });
 
     searchInput.addEventListener("input", render);
-
     render();
 
+    // Register service worker only if sw.js exists in the project.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(error => {
